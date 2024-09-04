@@ -49,7 +49,9 @@ To save time, an easy way: <br>
 `df= pd.pivot_table(df, index = ['month'], columns=['city'], values = 'temperature')`
 * unpivot/reshape table:\
 `df = df.melt(id_vars = 'product', var_name = 'quarter', value_name = 'sales')`
-* filter + sort:
+* capitalize: <br>
+`df['name'] = df['name'].str.capitalize()`
+### 4. filter + sort:
 ```Swift 
 df_condition = df[df["weight"]>100]
 df_condition = df_condition.sort_values(by=['weight'], ascending = False)
@@ -57,7 +59,7 @@ return df_condition[['name']]
 
 tweets[tweets['content'].str.len()>15][['tweet_id']]
 ```
-* group by: \
+### 5. group by: 
 `df = employees.groupby(['emp_id','event_day'])['time_spent'].sum().reset_index()` <br>
 `['time_spent']` > optional 这个代表只输出time_spent这一个column <br>
 `reset_index()` > 包括了groupby的variable（'emp_id','event_day'）<br>
@@ -68,7 +70,16 @@ get unique value, and combine text using ,
 
 `df = actor_director.groupby(['actor_id','director_id']).size().reset_index(name='cooperation')` <br>
 get additional column with collaboration
-* Text Starts/End/Contains with value: 
+
+`df1 = students.merge(subjects,how='cross')`
+
+join table: Select the customers whose 'id' is not present in the orders DataFrame's 'customerId' column.<br>
+`df = customers[~customers['id'].isin(orders['customerId'])]` <br> 
+`customers.merge(orders, left_on='id', right_on='customerId', how='left')`
+
+`merge = merge[merge['customerId'].isna()]`<br>
+merge: 想要join但没有key
+### 6. Text Starts/End/Contains with value: 
 ```Swift
 employees['bonus'] = employees.apply(lambda x: x['salary'] if x['employee_id']%2!=0 and not x['name'].str.startswith('M') else 0, axis=1)
 # 0 or ‘index’: apply function to each column.
@@ -80,15 +91,11 @@ df = users[users['mail'].str.match(r'^[A-Za-z][A-Za-z0-9_\.\-]*@leetcode(\?com)?
 example: https://leetcode.com/problems/find-users-with-valid-e-mails/submissions/1377284792/?envType=study-plan-v2&envId=30-days-of-pandas&lang=pythondata
 explanation: https://medium.com/@siddharthgov01/regular-expressions-from-a-za-z-88cf9cf0abac
 ```
-* join table: Select the customers whose 'id' is not present in the orders DataFrame's 'customerId' column.
-`df = customers[~customers['id'].isin(orders['customerId'])]` <br> <br> 
-`customers.merge(orders, left_on='id', right_on='customerId', how='left')`\
-`merge = merge[merge['customerId'].isna()]`
-* example of cleanup: https://leetcode.com/problems/article-views-i/?envType=study-plan-v2&envId=30-days-of-pandas&lang=pythondata
+
+### example of cleanup: 
+https://leetcode.com/problems/article-views-i/?envType=study-plan-v2&envId=30-days-of-pandas&lang=pythondata
 ```Swift
 df = views[views['viewer_id']==views['author_id']][['author_id']]
 df = df.rename(columns={'author_id':'id'}).drop_duplicates('id')
 df df.sort_values(by='id')
 ```
-* capitalize: 
-`df['name'] = df['name'].str.capitalize()`
